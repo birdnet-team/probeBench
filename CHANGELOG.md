@@ -29,3 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project scaffolding: LICENSE.md with the data and model license scope,
   CITATION.cff, code of conduct, security and acceptable-use policies,
   pre-commit hooks, and the README's license, citation, funding and partner sections.
+
+### Fixed
+
+- The `birdcode` extra requires `sound-event-detection` only on Python 3.12 or higher, so `uv lock` resolves with the project's 3.11 minimum. On 3.11 the extra installs without it, and the `birdcode` model still requires 3.12.

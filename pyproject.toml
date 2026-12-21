@@ -43,7 +43,7 @@ torch = ["torch >= 2.0"]
 audioprotopnet = ["torch >= 2.0", "torchaudio >= 2.0", "transformers >= 4.40"]
 birdcode = [
     "torch >= 2.0",
-    "sound-event-detection @ git+https://github.com/earthspecies/sound-event-detection@617c6408fdd1b56c3873ef2d17006ffbaee61783",
+    "sound-event-detection @ git+https://github.com/earthspecies/sound-event-detection@617c6408fdd1b56c3873ef2d17006ffbaee61783 ; python_version >= '3.12'",
 ]
 all = ["probebench[v3,v24,perch]"]
 tests = ["pytest >= 8.0", "ruff == 0.15.10"]
