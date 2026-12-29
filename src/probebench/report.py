@@ -65,8 +65,10 @@ def interp_pr(y: np.ndarray, s: np.ndarray) -> tuple[np.ndarray, float]:
     and average precision (scikit-learn's step sum)."""
     order = np.argsort(-s, kind="stable")
     y = y[order].astype(bool)
-    tp = np.cumsum(y)
-    prec = tp / np.arange(1, len(y) + 1)
+    # A threshold includes all examples tied at its score.
+    ends = np.r_[np.flatnonzero(np.diff(s[order])), len(y) - 1]
+    tp = np.cumsum(y)[ends]
+    prec = tp / (ends + 1)
     rec = tp / max(1, y.sum())
     ap = float(np.sum(np.diff(np.r_[0, rec]) * prec))
     env = np.maximum.accumulate(prec[::-1])[::-1]

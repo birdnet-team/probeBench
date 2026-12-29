@@ -29,3 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project scaffolding: LICENSE.md with the data and model license scope,
   CITATION.cff, code of conduct, security and acceptable-use policies,
   pre-commit hooks, and the README's license, citation, funding and partner sections.
+
+### Fixed
+
+- `probebench plot` now groups equal scores at one threshold so precision-recall
+  curves and average precision no longer depend on the order of tied examples
+  ([#2](https://github.com/birdnet-team/probeBench/pull/2)).
